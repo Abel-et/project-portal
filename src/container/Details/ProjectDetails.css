@@ -1,0 +1,175 @@
+.project-details-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 30px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #4b3f36;
+}
+
+.form-header h1 {
+  color: #4b3f36;
+  font-size: 26px;
+  margin: 0;
+  font-weight: 700;
+  text-align: center;
+}
+
+.header-divider {
+  width: 100px;
+  height: 3px;
+  background: #bf9b30;
+  margin: 12px auto 30px;
+  border-radius: 2px;
+}
+
+.form-section {
+  margin-bottom: 30px;
+}
+
+.form-section h2 {
+  color: #4b3f36;
+  font-size: 20px;
+  margin-bottom: 20px;
+  border-bottom: 1px solid #e8dfce;
+  padding-bottom: 8px;
+  font-weight: 600;
+}
+
+.input-group {
+  background: #f9f7f3;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #bf9b30;
+  margin-bottom: 20px;
+}
+
+.form-row {
+  margin-bottom: 15px;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+.form-row label {
+  font-weight: 600;
+  color: #4b3f36;
+  display: block;
+  margin-bottom: 5px;
+}
+
+.value-display {
+  background: #fff;
+  padding: 10px 14px;
+  border: 1px solid #e0d8c8;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+.info-card {
+  background: #f9f7f3;
+  padding: 20px;
+  border-radius: 8px;
+  border-left: 4px solid #bf9b30;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.info-label {
+  font-weight: 600;
+  color: #4b3f36;
+  font-size: 14px;
+  margin-bottom: 3px;
+}
+
+.info-value {
+  font-size: 16px;
+}
+
+.ip-address {
+  font-weight: 600;
+  color: #bf9b30;
+  font-family: monospace;
+  font-size: 18px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.maintenance-table th,
+.connectivity-table th {
+  background-color: #f1f2f6;
+  text-align: left;
+  padding: 12px 15px;
+  font-weight: 600;
+  color: #4b3f36;
+  border-bottom: 2px solid #dfe4ea;
+}
+
+.maintenance-table td,
+.connectivity-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.maintenance-table tr:last-child td,
+.connectivity-table tr:last-child td {
+  border-bottom: none;
+}
+
+.maintenance-table tr:hover,
+.connectivity-table tr:hover {
+  background-color: #f8f9fa;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.status-badge.active {
+  background-color: #e8f7f0;
+  color: #27ae60;
+  border: 1px solid #2ecc71;
+}
+
+.status-badge.inactive {
+  background-color: #fef9e7;
+  color: #f39c12;
+  border: 1px solid #f1c40f;
+}
+
+.description-content {
+  background: #fff;
+  padding: 15px;
+  border: 1px solid #e0d8c8;
+  border-radius: 6px;
+  line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+  .project-details-container {
+    padding: 20px 15px;
+  }
+  
+  .info-card {
+    grid-template-columns: 1fr;
+  }
+  
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
