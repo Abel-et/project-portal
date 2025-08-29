@@ -1,74 +1,103 @@
+/* src/component/cards/card.css */
 
+.card-container {
+  margin: 20px auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  padding: 22px;
+  justify-content: center;
+  max-width: 1200px;
+}
 
 .card-body {
-  background: #f1e5de;
-  position: relative;
+  background: linear-gradient(180deg, #ffffff, #f6f9ff);
+  border-radius: 14px;
+  padding: 18px;
+  width: 320px;
+  min-height: 180px;
+  box-shadow: 0 10px 30px rgba(16,24,40,0.08);
   display: flex;
   flex-direction: column;
-  gap: 3px;
-  padding: 10px;
-  border: 2px solid #736f1cd6;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
-    "Helvetica Neue", Arial, sans-serif;
-  width: 300px;
-  height: 280px;
-  border-radius: 10px;
-  
+  gap: 12px;
+  transition: transform .12s ease, box-shadow .12s ease;
+  border: 2px solid rgba(10,20,40,0.094);
 }
-.card-body > .above {
+
+.card-body:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(12,20,40,0.12);
+}
+
+.card-top {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  justify-content: space-evenly;
-  margin-bottom: 15px;
+  gap: 8px;
 }
 
- .above> .circle{
-  position: absolute;
-  top: 5%;
-  right:5%;
-  border-radius: 50%;
-  width:15px;
-  height:15px;
+.project-name {
+  font-size: 18px;
+  font-weight: 700;
+  color: #0b1220;
+  margin: 0;
+  max-width: 220px;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
 
+.status-pill {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
 }
-.live{
-  background: green;
-   position: absolute;
-  top: 5%;
-  right:5%;
-  border-radius: 50%;
-  width:15px;
-  height:15px;
-}
-.dead{
+.status-pill.active { background: #e6f8ee; color: #0a6b2b; }
+.status-pill.inactive { background: #fff0f0; color: #7a1b1b; }
 
-   position: absolute;
-  top: 5%;
-  right:5%;
-  border-radius: 50%;
-  width:15px;
-  background: red;
-  height:15px;
+.description {
+  margin-top: 8px;
+  font-size: 13px;
+  color: #334155;
+  min-height: 56px;
+  line-height: 1.35;
+  text-align: left;
 }
-.card-body >p{
-  text-align:justify;
-  text-indent: 15px
+
+.card-actions {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
 }
-hr{
-  margin: auto 0;
-  height: 4px;
-  background: #000000ab;
-  
-}
-.View {
-  align-self: center;
-  background-color: #874f24;
-  color: white;
-  padding: 5px 20px;
-  border: none;
-  border-radius: 5px;
-  font-size: 16px;
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13px;
   cursor: pointer;
-  max-width: 150px;
-  margin-top: 5px;
+  border: none;
+  background: linear-gradient(90deg,#a67005,#f1f0ea00);
+}
+
+/* empty state */
+.no-projects {
+  text-align: center;
+  font-size: 16px;
+  color: #64748b;
+  width: 100%;
+}
+
+/* responsive */
+@media (max-width: 760px) {
+  .card-body { width: calc(100% - 40px); max-width: 520px; }
+  .card-container { gap: 12px; padding: 12px; }
 }

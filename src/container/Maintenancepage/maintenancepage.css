@@ -1,74 +1,154 @@
-/* NIB Bank theme: Green & White corporate look */
+/* src/container/Maintenancepage/maintenancepage.css */
+
+/* Theme matches header/home */
+:root {
+  --card-bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #0f8b66; /* green */
+  --accent-dark: #00695c;
+  --border: rgba(10, 20, 40, 0.06);
+  --radius: 10px;
+  --shadow: 0 8px 26px rgba(12,20,40,0.06);
+}
+
 .maintenance-container {
-  max-width: 800px;
-  margin: auto;
-  padding: 20px;
-  background-color: #ffffff;
-  font-family: Arial, sans-serif;
-  color: #333;
+  max-width: 1100px;
+  margin: 20px auto 60px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(255,255,255,1), rgba(248,250,252,1));
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  color: #0b1220;
 }
 
 .maintenance-header {
   display: flex;
+  justify-content: space-between;
   align-items: center;
-  gap: 10px;
-  border-bottom: 2px solid #004d40;
+  gap: 12px;
   padding-bottom: 10px;
-  margin-bottom: 20px;
+  border-bottom: 1px solid rgba(10,20,40,0.04);
+  margin-bottom: 16px;
 }
-
 .maintenance-header h1 {
-  color: #004d40; /* Deep NIB Bank green */
-  font-size: 24px;
+  font-size: 20px;
   margin: 0;
+  color: #072d22;
 }
+.lead { color: var(--muted); margin-top:6px; font-size: 13px; }
 
-.back-btn {
-  background-color: transparent;
-  border: none;
-  color: #004d40;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-.back-btn:hover {
-  text-decoration: underline;
-}
-
+/* Search */
 .search-section {
   display: flex;
   gap: 10px;
-  margin-bottom: 20px;
+  margin: 12px 0 18px;
+  align-items: center;
 }
-
 .search-input {
   flex: 1;
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  outline: none;
+  background: #fff;
+  transition: box-shadow .12s ease, border-color .12s ease;
 }
-
+.search-input:focus {
+  box-shadow: 0 8px 20px rgba(15,140,120,0.06);
+  border-color: var(--accent);
+}
 .search-btn {
-  background-color: #004d40; /* NIB Bank green */
+  background: var(--accent);
   color: white;
   border: none;
-  padding: 8px 16px;
-  border-radius: 6px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 700;
+  box-shadow: 0 8px 18px rgba(15,140,120,0.12);
+}
+.search-btn:disabled { opacity: 0.6; cursor: default; }
+.search-btn:hover:not(:disabled) { background: var(--accent-dark); }
+
+/* history section */
+.history-section {
+  padding: 12px;
+  background: #fbfdff;
+  border: 1px solid rgba(10,20,40,0.03);
+  border-radius: 10px;
+  min-height: 120px;
+}
+
+/* loading row */
+.loading-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  color: var(--muted);
+  font-weight: 600;
+}
+.spinner {
+  width: 28px;
+  height: 28px;
+  stroke: var(--accent);
+  stroke-width: 3;
+  fill: none;
+  stroke-linecap: round;
+  animation: spin 1s linear infinite;
+}
+@keyframes spin { 100% { transform: rotate(360deg); } }
+
+/* errors / placeholders */
+.error-row { color: #b91c1c; font-weight: 700; }
+.placeholder { color: var(--muted); font-style: italic; }
+.no-results { color: var(--muted); font-weight: 700; }
+
+/* table */
+.table-wrap { overflow-x:auto; }
+.maintenance-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 800px;
+}
+.maintenance-table th, .maintenance-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid rgba(10,20,40,0.04);
+  font-size: 14px;
+  vertical-align: middle;
+}
+.maintenance-table th {
+  color: var(--muted);
+  font-weight: 700;
+  font-size: 13px;
+  background: rgba(255,255,255,0.02);
+}
+.maintenance-table tbody tr:hover {
+  background: rgba(10,20,40,0.02);
+}
+
+/* project link button */
+.link-btn {
+  background: transparent;
+  color: var(--accent-dark);
+  border: 1px solid rgba(15,140,120,0.08);
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-weight: 700;
   cursor: pointer;
 }
+.link-btn:hover { background: rgba(15,140,120,0.04); }
 
-.search-btn:hover {
-  background-color: #00695c;
+/* small screens */
+@media (max-width: 880px) {
+  .maintenance-table { min-width: 640px; }
 }
-
-.history-section {
-  padding: 15px;
-  background-color: #f8f9fa;
-  border: 1px solid #ddd;
-  border-radius: 6px;
-}
-
-.placeholder {
-  color: #888;
-  font-style: italic;
+@media (max-width: 640px) {
+  .maintenance-container { padding: 12px; margin: 12px; }
+  .search-section { flex-direction: column; align-items: stretch; }
+  .search-btn { width: 100%; }
+  .maintenance-table { min-width: 600px; }
 }

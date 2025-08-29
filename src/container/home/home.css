@@ -1,0 +1,35 @@
+/* src/container/home/home.css */
+
+:root {
+  --page-bg-1: #0f1724;
+  --page-bg-2: #071029;
+  --accent: #5b8cff;
+  --muted: #9aa7bf;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+  background: linear-gradient(180deg, #eaf2ff 0%, #f8fbff 40%);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.home-page {
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* center content area */
+.home-content {
+  margin-top: 10px;
+  padding: 10px 20px 40px;
+  max-width: 1300px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* small tweak for mobile spacing */
+@media (max-width: 720px) {
+  .home-content { padding: 8px 12px 36px; }
+}

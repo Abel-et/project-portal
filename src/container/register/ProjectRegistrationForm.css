@@ -1,6 +1,6 @@
 .project-registration-form {
   padding: 25px auto;
-  margin: 20px 155px; 
+  margin: 20px 155px;
 }
 
 .form-header h1 {
@@ -132,6 +132,35 @@
   background-color: #c8bca6;
 }
 
+/* Add/Remove buttons */
+.dynamic-btn {
+  margin-top: 10px;
+  padding: 6px 14px;
+  font-size: 14px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.add-btn {
+  background-color: #4caf50;
+  color: white;
+}
+
+.add-btn:hover {
+  background-color: #3d8b40;
+}
+
+.remove-btn {
+  background-color: #e74c3c;
+  color: white;
+  margin-left: 10px;
+}
+
+.remove-btn:hover {
+  background-color: #c0392b;
+}
+
 @media (max-width: 768px) {
   .form-grid {
     grid-template-columns: 1fr;
@@ -145,3 +174,89 @@
     min-width: 100%;
   }
 }
+/* Previous styles remain the same */
+
+/* Toggle Switch */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 46px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+  border-radius: 24px;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 18px;
+  width: 18px;
+  left: 3px;
+  bottom: 3px;
+  background-color: white;
+  transition: 0.4s;
+  border-radius: 50%;
+}
+
+input:checked + .slider {
+  background-color: #bf9b30;
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+.toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.toggle-label {
+  font-weight: 600;
+  color: #4b3f36;
+}
+
+/* Add/Remove Buttons */
+.add-btn,
+.remove-btn {
+  background: #f1f0eb;
+  color: #4b3f36;
+  padding: 8px 14px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  margin-top: 12px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.add-btn:hover {
+  background: #dcd6c3;
+}
+
+.remove-btn {
+  background: #f8e0e0;
+  color: #a33;
+}
+
+.remove-btn:hover {
+  background: #e6b8b8;
+}
+
